@@ -6,7 +6,7 @@
 
   var questions = [
     { id: 'region', section: 'Azienda · Sede', title: 'Dove ha sede legale l’azienda?', help: 'I voucher regionali e camerali dipendono da qui.',
-      options: [['lom', 'Lombardia'], ['pie', 'Piemonte'], ['ven', 'Veneto'], ['emr', 'Emilia-Romagna'], ['fvg', 'Friuli-Venezia Giulia'], ['nord', 'Altra regione del Nord'], ['centro', 'Centro'], ['sud', 'Sud e isole']] },
+      options: [['lom', 'Lombardia'], ['pie', 'Piemonte'], ['ven', 'Veneto'], ['emr', 'Emilia-Romagna'], ['fvg', 'Friuli-Venezia Giulia'], ['sar', 'Sardegna'], ['nord', 'Altra regione del Nord'], ['centro', 'Centro'], ['sud', 'Sud e altre isole']] },
     { id: 'size', section: 'Azienda · Dimensione', title: 'Quanti dipendenti avete?', help: 'Contano i dipendenti in busta paga, non i collaboratori.',
       options: [['s1', '1–9'], ['s2', '10–20'], ['s3', '21–50'], ['s4', '51–100'], ['s5', '101–250'], ['s6', 'Più di 250']] },
     { id: 'sector', section: 'Azienda · Contratto', title: 'Che contratto applicate alla maggior parte dei dipendenti?', help: 'Se non lo sapete, scegliete il settore: lo verifichiamo insieme.',
@@ -30,7 +30,7 @@
   var LABELS = {
     size: { s1: '1–9', s2: '10–20', s3: '21–50', s4: '51–100', s5: '101–250', s6: 'oltre 250' },
     fund: { fondimpresa: 'Fondimpresa', forte: 'For.Te', fondoprof: 'Fondoprofessioni', fonarcom: 'FonARCom', fapi: 'Fapi', fondart: 'Fondartigianato', altro: 'un fondo di categoria', nessuno: 'nessun fondo', ns: 'da verificare' },
-    region: { lom: 'Lombardia', pie: 'Piemonte', ven: 'Veneto', emr: 'Emilia-Romagna', fvg: 'Friuli-Venezia Giulia', nord: 'Nord', centro: 'Centro', sud: 'Sud e isole' },
+    region: { lom: 'Lombardia', pie: 'Piemonte', ven: 'Veneto', emr: 'Emilia-Romagna', fvg: 'Friuli-Venezia Giulia', sar: 'Sardegna', nord: 'Nord', centro: 'Centro', sud: 'Sud e altre isole' },
     proc: { prev: 'preventivi e offerte', rich: 'richieste dei clienti', doc: 'documenti e base di conoscenza', scad: 'scadenze, rapportini e follow-up', altro: 'da definire' },
     budget: { b1: 'fino a 10 mila', b2: '10–25 mila', b3: '25–50 mila', b4: 'oltre 50 mila', ns: 'non definito' }
   };
@@ -224,10 +224,26 @@
     if (A.region === 'fvg' && dim !== 'grande') t.push({ name: 'Voucher camerali e avvisi FVG', tag: 'open', tagText: 'da verificare', color: 'sky',
       what: 'Le Camere di Commercio del Friuli-Venezia Giulia attivano voucher digitali periodici; la Regione ha avvisi per la formazione continua.',
       est: 'Da verificare con noi', need: 'Fornitore qualificato.', v: .5, vmax: 8000, base: 'training' });
+    if (A.region === 'sar' && dim !== 'grande') {
+      t.push({ name: 'Regione Sardegna · Transizione digitale MPMI (PR FESR)', tag: 'open', tagText: 'sportello fino al 31 mar 2027', color: 'sky',
+        what: 'Fondo perduto dal 70 al 90% su progetti di digitalizzazione da 50 a 250 mila euro: tra le venti tecnologie ammesse ci sono intelligenza artificiale, ERP, cloud e cybersecurity. Contributo da 50 a 200 mila euro, domande sul sistema SIPES.',
+        est: 'Per progetti da 50 mila euro in su: dal 70 al 90% a fondo perduto',
+        need: 'Sede operativa in Sardegna, progetto di taglio minimo 50 mila euro, domanda su SIPES. Esclusi alcuni settori (tra cui agricoltura, immobiliare, trasporti).' + (dem ? ' Attenzione al tetto de minimis.' : ''), c: 0 });
+      t.push({ name: 'Camera di Commercio Cagliari-Oristano · Bando Doppia Transizione 2026', tag: 'open', tagText: 'domande dal 7 set 2026', color: 'sky',
+        what: '70% a fondo perduto fino a 10.000 euro su consulenza, formazione e tecnologie per la transizione digitale ed ecologica, investimento minimo 4.000 euro. Promosso dal Punto Impresa Digitale.',
+        est: 'Fino a ' + eur(10000) + ', per le province di Cagliari e Oristano',
+        need: 'Assessment SELFI 4.0 gratuito nei tre mesi prima della domanda, fornitore qualificato, piattaforma ReStart.', v: .7, vmax: 10000, base: 'training' });
+      t.push({ name: 'Camera di Commercio di Sassari · Voucher innovazione e sostenibilità', tag: 'open', tagText: 'da verificare', color: 'sky',
+        what: 'Bando camerale per innovazione e sostenibilità delle imprese del Nord Sardegna; plafond e finestre variano di anno in anno.',
+        est: 'Da verificare per la vostra provincia', need: 'Verifica di dieci minuti con noi.', c: 0 });
+      if (A.sector === 'art') t.push({ name: 'Sardegna Ricerche · Voucher innovazione artigianato', tag: 'open', tagText: 'sportello fino al 31 lug 2027', color: 'sky',
+        what: 'Per le imprese artigiane: fondo perduto all\u201980% (fino al 100% con premialit\u00e0) per introdurre tecnologie avanzate e nuovi processi, domande su SIPES.',
+        est: 'Dall\u201980 al 100% della spesa ammissibile', need: 'Impresa artigiana con sede in Sardegna, domanda su SIPES.', c: 0 });
+    }
     if (A.region === 'nord' || A.region === 'centro' || A.region === 'sud') t.push({ name: 'Voucher camerali della vostra provincia', tag: 'open', tagText: 'da verificare', color: 'sky',
       what: 'Molte Camere di Commercio aderiscono al «Voucher doppia transizione» con contributi al 50% su consulenza e formazione digitale.',
       est: 'Tipicamente fino a ' + eur(10000), need: 'Verifica per provincia.', v: .5, vmax: 8000, base: 'training' });
-    if (A.region === 'sud' && dim !== 'grande') t.push({ name: 'MIMIT · Sviluppo competenze PMI (Mezzogiorno)', tag: 'soon', tagText: 'sportello 10 set – 21 dic 2026', color: 'sky',
+    if ((A.region === 'sud' || A.region === 'sar') && dim !== 'grande') t.push({ name: 'MIMIT · Sviluppo competenze PMI (Mezzogiorno)', tag: 'soon', tagText: 'sportello 10 set – 21 dic 2026', color: 'sky',
       what: 'Contributo dal 50 al 70% su formazione e consulenza per le PMI del Sud.', est: 'Fino al 70% delle spese ammesse', need: 'Domanda a sportello.', v: .6, vmax: 20000, base: 'training' });
     t.push({ name: 'Fondo Nuove Competenze (4ª edizione)', tag: 'wait', tagText: 'attesa fine 2026', color: 'sun',
       what: 'Paga le ore dei lavoratori in formazione (non la docenza), con accordo sindacale. La terza edizione è chiusa; la quarta è attesa.',
