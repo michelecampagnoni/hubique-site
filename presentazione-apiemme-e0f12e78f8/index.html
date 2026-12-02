@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Apiemme Engineering · Hubique 2026</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/stile.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<canvas id="scena" aria-hidden="true"></canvas>
+<div id="etichette" aria-hidden="true"></div>
+<div id="velo" aria-hidden="true"></div>
+<div id="avanzamento"></div>
+
+<header class="barra">
+  <div class="marchi">
+    <span class="logo-studio"><img src="assets/LOGO-APIEMME-engineering2.jpg" alt="Apiemme Engineering"></span>
+    <span class="per">·</span>
+    <span class="hubique">hubique<b>.</b></span>
+  </div>
+  <div class="contatore"><strong id="nSlide">01</strong> / 10 <span class="nome-slide" id="nomeSlide"></span></div>
+</header>
+<nav class="punti" id="punti" aria-label="Slide"></nav>
+<div class="frecce">
+  <button id="indietro" aria-label="Slide precedente">↑</button>
+  <button id="avanti" aria-label="Slide successiva">↓</button>
+</div>
+
+<main>
+
+<!-- 1 · APERTURA -->
+<section class="slide" id="s1" data-nome="Apertura">
+  <div class="dentro">
+    <div class="apertura">
+      <div class="occhiello">Apiemme Engineering S.r.l. · Brescia e Roma</div>
+      <h1>Apiemme Engineering <span>·</span><br>Hubique 2026</h1>
+      <p class="sotto">Dalla pianta al computo, dalla pianta al 3D arredato: strumenti per lo studio, sui vostri disegni.</p>
+      <div class="legenda">
+        <span><i style="background:var(--verde-chiaro)"></i>Pianta DWG</span>
+        <span><i style="background:#e9e6df"></i>Volumi estrusi</span>
+        <span><i style="background:#ffe2b0"></i>Showroom a doppia altezza</span>
+        <span>· sede aziendale di esempio</span>
+      </div>
+      <div class="scorri">Scorri, usa le frecce o <b>↓</b> per proseguire</div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · OBIETTIVI -->
+<section class="slide scura" id="s2" data-nome="Obiettivi">
+  <div class="dentro">
+    <div class="occhiello"><span class="num">02</span>Lo studio</div>
+    <h2>I vostri obiettivi</h2>
+    <p class="sotto">Studio di architettura, ingegneria e interni, a Brescia e Roma: sedi aziendali, uffici, capannoni, showroom, resort e interni, in Italia e all'estero.</p>
+    <div class="obiettivi quattro">
+      <div class="card"><div class="n">01</div><h3>Computi più rapidi e controllabili</h3><p>Ricavati dalle tavole, con ogni quantità che si può verificare.</p></div>
+      <div class="card"><div class="n">02</div><h3>Listini e gare per commessa</h3><p>Richieste d'offerta ai fornitori e listino di ogni cantiere.</p></div>
+      <div class="card"><div class="n">03</div><h3>Render e 3D più veloci</h3><p>Dalla pianta arredata al 3D e agli scatti fotorealistici in meno passaggi.</p></div>
+      <div class="card"><div class="n">04</div><h3>Automazioni con ArchiCAD</h3><p>Meno passaggi ripetuti a mano attorno al vostro programma di progettazione.</p></div>
+    </div>
+    <div class="progetti">
+      <figure><img src="assets/p_campus_atena.jpg" alt="" loading="lazy"><figcaption>Campus Atena · Brescia</figcaption></figure>
+      <figure><img src="assets/p_lorandi.jpg" alt="" loading="lazy"><figcaption>Sede Lorandi · Nuvolera</figcaption></figure>
+      <figure><img src="assets/p_flos.jpg" alt="" loading="lazy"><figcaption>Showroom Flos</figcaption></figure>
+      <figure><img src="assets/p_chia.jpg" alt="" loading="lazy"><figcaption>Chia Laguna Resort · Sardegna</figcaption></figure>
+      <figure><img src="assets/p_villa_riviera.jpg" alt="" loading="lazy"><figcaption>Villa Riviera · Gardone Riviera</figcaption></figure>
+      <figure><img src="assets/p_baby_race.jpg" alt="" loading="lazy"><figcaption>Baby Race · interni</figcaption></figure>
+    </div>
+    <div class="nota-progetti">Progetti di Apiemme Engineering</div>
+  </div>
+</section>
+
+<!-- 3 · COMPUTO DA DWG -->
+<section class="slide scura" id="s3" data-nome="Computo da DWG">
+  <div class="foto-sfondo"><img src="assets/p_campus_atena.jpg" alt="" loading="lazy"></div>
+  <div class="dentro">
+    <div class="kit">
+      <div>
+        <div class="occhiello"><span class="num">03</span>Computo metrico da DWG</div>
+        <h2>Il computo letto dal disegno, con le regole in vista</h2>
+        <p class="sotto">Non è una scatola nera: ogni quantità dice da quale regola nasce, riga per riga. Il tecnico controlla e approva.</p>
+        <div class="due">
+          <div class="card std">
+            <h4>Come legge</h4>
+            <ul>
+              <li>Muri dai layer, locali come aree chiuse</li>
+              <li>Nomi e altezze dai testi della tavola</li>
+              <li>Porte e finestre dai blocchi</li>
+              <li>Accanto a ogni voce, la regola che l'ha generata</li>
+            </ul>
+          </div>
+          <div class="card pers">
+            <h4>Listino precaricato</h4>
+            <ul>
+              <li>Un listino di riferimento caricato al setup</li>
+              <li>Le quantità si prezzano subito</li>
+              <li>Esportazione in Excel</li>
+            </ul>
+          </div>
+        </div>
+        <div class="titoletto">Come funziona</div>
+        <ol class="passi">
+          <li>Caricate la pianta in DWG.</li>
+          <li>Le regole leggono layer, blocchi, testi e aree chiuse.</li>
+          <li>Ogni voce arriva con quantità, prezzo e regola d'origine.</li>
+          <li>Il tecnico rivede, corregge e approva voce per voce.</li>
+        </ol>
+        <div class="resta"><b>Resta al tecnico:</b> la verifica di ogni voce e l'approvazione del computo. Le regole di lettura si tarano sul vostro modo di disegnare, a partire dalla prova.</div>
+      </div>
+      <div>
+        <span class="esempio">ESEMPIO DIMOSTRATIVO · DATI FITTIZI</span>
+        <div class="mock">
+          <div class="testa">Computo · Progetto di esempio <span>pianta piano terra</span></div>
+          <div class="listino"><span>Listino: <b>Listino di riferimento</b></span><span>3 voci approvate · 2 da rivedere</span></div>
+          <table>
+            <thead><tr><th>Codice</th><th>Voce e regola</th><th class="nasc-tel">U.M.</th><th style="text-align:right">Q.tà</th><th>Stato</th></tr></thead>
+            <tbody>
+              <tr><td class="cod">XX.01.010</td><td>Muratura interna sp. 12 cm<span class="regola">layer MURI-INT · lunghezza × h dai testi</span></td><td class="nasc-tel">m²</td><td class="r">000,00</td><td><span class="ok-v">approvata</span></td></tr>
+              <tr><td class="cod">XX.02.030</td><td>Pavimento locali<span class="regola">aree chiuse · nome locale dal testo</span></td><td class="nasc-tel">m²</td><td class="r">000,00</td><td><span class="ok-v">approvata</span></td></tr>
+              <tr><td class="cod">XX.02.031</td><td>Tramezzo in cartongesso<span class="regola">layer TRAMEZZI · lunghezza × h dai testi</span></td><td class="nasc-tel">m²</td><td class="r">000,00</td><td><span class="da-v">da rivedere</span></td></tr>
+              <tr><td class="cod">XX.05.110</td><td>Porta interna 90 × 210<span class="regola">blocco PORTA_90 · conteggio</span></td><td class="nasc-tel">cad</td><td class="r">00</td><td><span class="ok-v">approvata</span></td></tr>
+              <tr><td class="cod">XX.06.020</td><td>Serramento vetrato<span class="regola">blocco FIN_VETR · conteggio</span></td><td class="nasc-tel">cad</td><td class="r">00</td><td><span class="da-v">da rivedere</span></td></tr>
+            </tbody>
+          </table>
+          <div class="piede"><span>Esporta in Excel</span><span>Totale 0.000,00 €</span></div>
+        </div>
+        <div class="prova"><b>Si parte da una prova</b> sul vostro DWG, confrontata con il vostro computo fatto a mano.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · MODULO CANTIERE -->
+<section class="slide scura" id="s4" data-nome="Modulo cantiere">
+  <div class="foto-sfondo"><img src="assets/p_lorandi.jpg" alt="" loading="lazy"></div>
+  <div class="dentro">
+    <div class="kit">
+      <div>
+        <div class="occhiello"><span class="num">04</span>Modulo cantiere</div>
+        <h2>Gare d'acquisto e listini, commessa per commessa</h2>
+        <p class="sotto">Le richieste d'offerta ai fornitori sui materiali partono dal computo; il fornitore scelto diventa il listino della commessa.</p>
+        <div class="titoletto">Come funziona</div>
+        <ol class="passi">
+          <li>Dal computo della commessa si preparano le richieste d'offerta sui materiali.</li>
+          <li>Le offerte dei fornitori si confrontano voce per voce.</li>
+          <li>Il fornitore aggiudicato diventa il listino della commessa.</li>
+          <li>Con quel listino si controllano DDT e fatture del cantiere.</li>
+        </ol>
+        <div class="resta"><b>Resta al tecnico:</b> la scelta dei fornitori da invitare, l'aggiudicazione e la verifica di DDT e fatture.</div>
+      </div>
+      <div>
+        <span class="esempio">ESEMPIO DIMOSTRATIVO · DATI FITTIZI</span>
+        <div class="mock">
+          <div class="testa">Gara d'acquisto · Commessa 00-000 <span>materiali</span></div>
+          <div class="commesse"><span class="att">Commessa 00-000</span><span>Commessa 00-001</span><span>Commessa 00-002</span></div>
+          <div class="listino"><span>Listino della commessa: <b>da aggiudicare</b></span><span>3 offerte ricevute</span></div>
+          <table>
+            <thead><tr><th>Voce</th><th class="nasc-tel" style="text-align:right">Q.tà</th><th style="text-align:right">Fornitore A</th><th style="text-align:right">Fornitore B</th><th style="text-align:right">Fornitore C</th></tr></thead>
+            <tbody>
+              <tr><td>Blocchi in laterizio</td><td class="nasc-tel r">000,00</td><td class="r">00,00</td><td class="r min">00,00</td><td class="r">00,00</td></tr>
+              <tr><td>Gres porcellanato</td><td class="nasc-tel r">000,00</td><td class="r min">00,00</td><td class="r">00,00</td><td class="r">00,00</td></tr>
+              <tr><td>Porte interne</td><td class="nasc-tel r">00</td><td class="r">000,00</td><td class="r">000,00</td><td class="r min">000,00</td></tr>
+              <tr><td>Lastre in cartongesso</td><td class="nasc-tel r">00</td><td class="r">000,00</td><td class="r min">000,00</td><td class="r">000,00</td></tr>
+            </tbody>
+          </table>
+          <div class="piede"><span>Aggiudicato → listino commessa</span><span>controllo DDT e fatture</span></div>
+        </div>
+        <div class="didascalia-foto">Sfondo: sede Lorandi, Nuvolera · progetto di Apiemme Engineering</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · ARREDO AUTOMATICO E RENDER -->
+<section class="slide scura" id="s5" data-nome="Arredo automatico">
+  <div class="foto-sfondo"><img src="assets/p_baby_race.jpg" alt="" loading="lazy"></div>
+  <div class="dentro">
+    <div class="kit">
+      <div>
+        <div class="occhiello"><span class="num">05</span>Arredo automatico e render</div>
+        <h2>Il progetto arredato in pochi secondi, poi i render</h2>
+        <p class="sotto">L'arredo si dispone da solo, in pianta e in 3D: il progetto di base arredato arriva in pochi secondi invece che in ore. Poi il progettista lo ritocca come vuole e genera gli scatti fotorealistici.</p>
+        <div class="titoletto">Come funziona</div>
+        <ol class="passi">
+          <li>Si parte dalla pianta dell'immobile (una planimetria catastale è uno dei punti di partenza possibili).</li>
+          <li>L'arredo viene disposto in automatico, in pianta e in 3D.</li>
+          <li>Il progettista ritocca: sposta, ruota, elimina i mobili.</li>
+          <li>Dal 3D si generano gli scatti: render fotorealistici ad alta qualità.</li>
+        </ol>
+        <div class="resta"><b>Proponibile come plugin</b> da integrare nei vostri sistemi di produzione dei render: un'integrazione da progettare insieme, con un'offerta separata.</div>
+        <a class="cta sec" href="https://hubique.it/demo-agenzie-prlw36v1/dossier/casa3d.html" target="_blank" rel="noopener">Apri la dimostrazione</a>
+        <div class="nota-link">Esempio dimostrativo: pianta arredata, 3D e scatti · si apre in una nuova scheda</div>
+      </div>
+      <div>
+        <span class="esempio">ESEMPIO DIMOSTRATIVO · DATI FITTIZI</span>
+        <div class="mock">
+          <div class="testa">Pianta → arredo automatico → 3D → render <span>flusso</span></div>
+          <div class="flusso3d">
+            <figure>
+              <svg viewBox="0 0 120 100" role="img" aria-label="Pianta arredata di esempio">
+                <g fill="none" stroke="#2c2f27" stroke-width="2.2">
+                  <rect x="8" y="10" width="104" height="80"/>
+                  <line x1="60" y1="10" x2="60" y2="52"/><line x1="8" y1="52" x2="88" y2="52"/><line x1="88" y1="52" x2="88" y2="90"/>
+                </g>
+                <g fill="#fff"><rect x="28" y="49" width="12" height="6"/><rect x="66" y="49" width="10" height="6"/><rect x="85" y="64" width="6" height="12"/><rect x="40" y="87" width="16" height="6"/></g>
+                <g stroke="#5e4b37" stroke-width=".8"><rect x="16" y="18" width="22" height="12" fill="#c9a46e"/><rect x="18" y="34" width="9" height="9" fill="#ff7a1a"/><rect x="68" y="18" width="18" height="10" fill="#9cc23a"/><rect x="92" y="20" width="12" height="22" fill="#e5e1d6"/><rect x="18" y="62" width="30" height="14" rx="3" fill="#4fb3d9"/><rect x="56" y="70" width="10" height="10" fill="#c9a46e"/><circle cx="100" cy="80" r="4" fill="#ffc23d"/></g>
+              </svg>
+              <figcaption>Pianta arredata</figcaption>
+            </figure>
+            <figure>
+              <svg viewBox="0 0 120 100" role="img" aria-label="Modello 3D arredato di esempio">
+                <g stroke="#4f6b00" stroke-width="1" stroke-linejoin="round">
+                  <polygon points="60,82 112,56 60,30 8,56" fill="#d9d4c6"/>
+                  <polygon points="8,56 60,30 60,14 8,40" fill="#eeece5"/>
+                  <polygon points="60,30 112,56 112,40 60,14" fill="#e3e0d6"/>
+                  <polygon points="34,43 60,56 60,40 34,27" fill="#eeece5" opacity=".9"/>
+                  <polygon points="60,56 86,43 86,27 60,40" fill="#e3e0d6" opacity=".9"/>
+                </g>
+                <g stroke="#5e4b37" stroke-width=".6">
+                  <polygon points="30,60 44,53 50,56 36,63" fill="#8b6f4e"/>
+                  <polygon points="72,62 84,56 90,59 78,65" fill="#a7b58a"/>
+                  <polygon points="66,46 74,42 78,44 70,48" fill="#8b6f4e"/>
+                </g>
+              </svg>
+              <figcaption>3D da ritoccare</figcaption>
+            </figure>
+            <figure>
+              <svg viewBox="0 0 120 100" role="img" aria-label="Scatto di esempio">
+                <defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3eee2"/><stop offset="1" stop-color="#cdbf9f"/></linearGradient></defs>
+                <rect x="4" y="8" width="112" height="84" fill="url(#gr)"/>
+                <polygon points="4,70 116,70 116,92 4,92" fill="#b59f7c"/>
+                <rect x="72" y="16" width="30" height="44" fill="#fbf7ea" stroke="#d2c7ae"/>
+                <polygon points="72,60 102,60 112,92 66,92" fill="#fff4d6" opacity=".55"/>
+                <rect x="14" y="56" width="40" height="12" rx="2" fill="#7d6a52"/>
+                <rect x="14" y="48" width="40" height="9" rx="2" fill="#8f7a5f"/>
+                <rect x="60" y="64" width="12" height="6" fill="#6b5a44"/>
+              </svg>
+              <figcaption>Scatto fotorealistico</figcaption>
+            </figure>
+          </div>
+          <div class="strumenti"><span>Sposta</span><span>Ruota</span><span>Elimina</span><span class="si">Genera scatti</span></div>
+          <div class="plugin"><b>Come plugin:</b> l'aggancio al vostro flusso di produzione dei render si progetta insieme, con offerta separata.</div>
+        </div>
+        <div class="didascalia-foto">Sfondo: Baby Race, interni · progetto di Apiemme Engineering</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · ARCHICAD -->
+<section class="slide scura" id="s6" data-nome="ArchiCAD">
+  <div class="dentro">
+    <div class="occhiello"><span class="num">06</span>ArchiCAD</div>
+    <h2>Automazioni attorno al vostro ArchiCAD</h2>
+    <div class="citazione">Siamo disponibili a un tavolo tecnico, senza impegno, per capire con voi la fattibilità di ciò che vi serve e, se ha senso, preparare un'offerta economica.</div>
+    <div class="tre">
+      <div class="card"><div class="n">01</div><h3>Cosa vi serve</h3><p>I passaggi che oggi ripetete a mano e quelli che vorreste più veloci.</p></div>
+      <div class="card"><div class="n">02</div><h3>Cosa è fattibile</h3><p>Lo valutiamo con voi, su esempi concreti del vostro lavoro, prima di qualsiasi promessa.</p></div>
+      <div class="card"><div class="n">03</div><h3>Solo se ha senso</h3><p>Se la strada c'è, un'offerta economica separata. Se non c'è, ve lo diciamo.</p></div>
+    </div>
+    <div class="non-impegno">Tavolo tecnico senza impegno</div>
+  </div>
+</section>
+
+<!-- 7 · PROVA -->
+<section class="slide scura" id="s7" data-nome="La prova">
+  <div class="dentro">
+    <div class="occhiello"><span class="num">07</span>La prova sul vostro disegno</div>
+    <h2>Prima di qualsiasi impegno, una prova su un vostro DWG</h2>
+    <p class="sotto">Attendiamo un vostro DWG: confrontiamo il nostro computo con il vostro fatto a mano, voce per voce.</p>
+    <div class="finale">
+      <div>
+        <div class="titoletto" style="margin-top:0;margin-bottom:12px">Cosa ci serve</div>
+        <ul class="serve">
+          <li>La pianta in DWG di un progetto già chiuso</li>
+          <li>Il vostro computo dello stesso progetto, nel formato in cui l'avete</li>
+          <li>Il listino o i prezzi che avete usato, se potete condividerli</li>
+        </ul>
+      </div>
+      <div>
+        <div class="titoletto" style="margin-top:0;margin-bottom:12px">Cosa vi restituiamo</div>
+        <ul class="serve">
+          <li>Il nostro computo dello stesso disegno, con le regole visibili</li>
+          <li>Il confronto voce per voce con il vostro</li>
+          <li>Cosa torna, cosa no e perché</li>
+        </ul>
+      </div>
+    </div>
+    <div class="percorso">
+      <div><b>01 · DWG</b>Ci inviate pianta e computo</div>
+      <div><b>02 · COMPUTO</b>Lo prepariamo con le nostre regole</div>
+      <div><b>03 · CONFRONTO</b>Voce per voce con il vostro</div>
+      <div><b>04 · DECIDETE</b>Solo dopo, se vi convince</div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · VANTAGGI -->
+<section class="slide scura" id="s8" data-nome="Vantaggi">
+  <div class="dentro">
+    <div class="occhiello"><span class="num">08</span>Vantaggi</div>
+    <h2>Cosa cambia nel lavoro dello studio</h2>
+    <div class="vantaggi">
+      <div class="card"><div class="n">01</div><h3>Computi controllabili</h3><p>Ogni quantità porta con sé la regola che l'ha generata: si verifica e si corregge.</p></div>
+      <div class="card"><div class="n">02</div><h3>L'ultima parola è del tecnico</h3><p>Il sistema propone, voi controllate e approvate.</p></div>
+      <div class="card"><div class="n">03</div><h3>Un listino per commessa</h3><p>Il fornitore aggiudicato diventa il riferimento per controllare DDT e fatture.</p></div>
+      <div class="card"><div class="n">04</div><h3>Gare d'acquisto confrontabili</h3><p>Le richieste d'offerta partono dal computo e le risposte si leggono voce per voce.</p></div>
+      <div class="card"><div class="n">05</div><h3>Arredo automatico, poi il render</h3><p>Il progetto di base arredato in pochi secondi; poi lo ritoccate e generate gli scatti.</p></div>
+      <div class="card"><div class="n">06</div><h3>Si parte in piccolo</h3><p>Prima la prova sul vostro disegno, poi il modulo che vi serve.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · OFFERTA -->
+<section class="slide scura" id="s9" data-nome="Offerta economica">
+  <div class="dentro">
+    <div class="occhiello"><span class="num">09</span>Offerta economica</div>
+    <h2>Due moduli a scelta, canone annuale</h2>
+    <p class="sotto">Importi sempre imponibile + IVA.</p>
+    <div class="offerta">
+      <div class="card">
+        <div class="oppure-tag">OPZIONE A</div>
+        <div class="tipo">Modulo Cantiere</div>
+        <div class="prezzo">1.000 € <small>+ IVA / anno</small></div>
+        <ul><li>Computo metrico da DWG</li><li>Gare d'acquisto verso i fornitori, per commessa</li><li>Listino per commessa e cantiere, per il controllo di DDT e fatture</li></ul>
+      </div>
+      <div class="card">
+        <div class="oppure-tag">OPZIONE B</div>
+        <div class="tipo">Modulo Computo metrico</div>
+        <div class="prezzo">600 € <small>+ IVA / anno</small></div>
+        <ul><li>Computo metrico da DWG</li><li>Listino unico precaricato al setup</li><li>Pari a 50 € al mese, fatturazione annuale</li></ul>
+      </div>
+      <div class="card facoltativo">
+        <div class="oppure-tag">FACOLTATIVO</div>
+        <div class="tipo">Setup personalizzato</div>
+        <div class="prezzo">500 € <small>+ IVA una tantum</small></div>
+        <ul><li>Caricamento dei vostri listini</li><li>Piccola personalizzazione sui vostri DWG</li></ul>
+      </div>
+    </div>
+    <div class="condizioni larga">
+      <p><b>Pagamento:</b> 50% alla conferma, 50% a 30 giorni.</p>
+      <p><b>Modalità:</b> bonifico bancario.</p>
+      <p><b>Validità:</b> offerta valida fino al 01/01/2027.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · PROSSIMO PASSO -->
+<section class="slide scura" id="s10" data-nome="Prossimo passo">
+  <div class="dentro">
+    <div class="occhiello"><span class="num">10</span>Prossimo passo</div>
+    <h2>Scegliete il modulo e accettate l'offerta online.</h2>
+    <div class="finale">
+      <div>
+        <div class="titoletto" style="margin-top:0;margin-bottom:12px">In parallelo</div>
+        <ul class="serve">
+          <li>Ci inviate un vostro DWG con il computo fatto a mano, per la prova</li>
+          <li>Fissiamo, se vi interessa, il tavolo tecnico su ArchiCAD</li>
+          <li>Valutiamo insieme l'integrazione dell'arredo automatico nei vostri sistemi di render</li>
+        </ul>
+      </div>
+      <div>
+        <!-- LINK DELL'OFFERTA: link privato OFF-2026-012-V1, unico punto da cambiare -->
+        <a class="cta" id="ctaOfferta" href="https://hubiqueerp.pages.dev/offerta/1be70f77-6787-40ba-a60c-b84971fd2a9b">Vedi e accetta l'offerta</a>
+        <div class="contatti">
+          <div class="nome">Michele Campagnoni</div>
+          <div><span class="hubique" style="font-size:17px">hubique<b>.</b></span></div>
+          <div><a href="mailto:m.campagnoni@hubique.it">m.campagnoni@hubique.it</a></div>
+          <div><a href="tel:+393282588293">328 2588293</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
