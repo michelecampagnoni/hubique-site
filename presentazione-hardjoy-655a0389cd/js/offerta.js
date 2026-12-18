@@ -2,7 +2,7 @@
 // Tutti gli importi sono imponibili, in euro, IVA esclusa: a schermo compare sempre «+ IVA».
 // I totali (agente + formula) si calcolano da soli in js/app.js.
 export const OFFERTA = {
-  titolo: 'Hard Joy Fitness, contatti, abbonati e app 2027',
+  titolo: 'Hard Joy Fitness, il vostro team digitale 2027',
   agente: {
     nome: 'Agente AI WhatsApp con dashboard', prezzo: 800,
     acconto: 300, quandoAcconto: 'alla firma', saldo: 500, quandoSaldo: 'alla messa in funzione',
@@ -10,17 +10,13 @@ export const OFFERTA = {
   // scelta unica tra le due formule
   formule: [
     {
-      id: 'sei', nome: 'FORMULA 6 MESI', consigliata: true, prezzo: 9280, prezzoPieno: 10400, ore: 96, mesi: 6,
-      voci: ['4 pacchetti di funzionalità su misura', 'Team digitale: 96 ore in 6 mesi', 'Assistenza sui guasti sempre compresa', 'Primo anno di server, aggiornamenti e assistenza'],
-    },
-    {
-      id: 'tre', nome: 'FORMULA 3 MESI', consigliata: false, prezzo: 8200, prezzoPieno: null, ore: 48, mesi: 3,
-      voci: ['4 pacchetti di funzionalità su misura', 'Team digitale: 48 ore in 3 mesi', 'Assistenza sui guasti sempre compresa', 'Primo anno di server, aggiornamenti e assistenza'],
+      id: 'sei', nome: 'FORMULA 6 MESI', consigliata: true, prezzo: 9056, prezzoPieno: 10400, ore: 96, mesi: 6,
+      voci: ['4 pacchetti di funzionalità su misura', 'Team digitale: 96 ore in 6 mesi', 'Assistenza sui guasti sempre compresa', 'Primo anno di server, aggiornamenti e assistenza', 'In 12 rate mensili da 754,67 € + IVA'],
     },
   ],
   sconto: {
-    percentuale: 10, entro: 'lunedì 22/12/2026',
-    banner: 'Sconto 10% su tutta l\'offerta firmando entro lunedì 22 dicembre 2026, con 300 € di acconto',
+    percentuale: 12, entro: 'lunedì 22/12/2026',
+    banner: 'Sconto 12% su tutta l\'offerta: agente 800 € come da offerta, il resto in 12 rate mensili da 754,67 € + IVA',
   },
   dopo: { servizio: 1200, oreExtra: 500, pacchettoOre: 10 }, // dal secondo anno; ore in più a pacchetti
   terzi: 'Restano a carico della palestra i costi di terzi: gestionale, messaggi WhatsApp a pagamento, account sviluppatore Apple e Google.',
