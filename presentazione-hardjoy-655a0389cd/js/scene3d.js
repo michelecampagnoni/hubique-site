@@ -6,7 +6,7 @@ import * as THREE from 'three';
 
 const css = getComputedStyle(document.documentElement);
 const cssCol = (v, d) => new THREE.Color((css.getPropertyValue(v) || '').trim() || d).getHex();
-const ACC = cssCol('--acc', '#ff5a1f'), ACC2 = cssCol('--acc2', '#ffffff');
+const ACC = cssCol('--acc', '#D70F28'), ACC2 = cssCol('--acc2', '#ffffff');
 const ACCS = '#' + new THREE.Color(ACC).getHexString();
 const WA = 0x25d366, STEEL = 0xc9ccd1, RUB = 0x1c1c1f, WHITE = 0xffffff, LINE = 0xffffff;
 const FONT = '"Chakra Petch", -apple-system, sans-serif';
@@ -100,7 +100,7 @@ function phoneDraw(n) {
     bub(540, ['Sì, giovedì dopo le 19'], true, 330);
     bub(630, ['Fissata: giovedì 19:30.', 'Ti aspettiamo!'], false, 380);
     x.fillStyle = ACCS; x.beginPath(); x.roundRect(26, H - 150, W - 52, 100, 20); x.fill();
-    x.fillStyle = '#0b0b0c'; x.font = `700 30px ${FONT}`; x.fillText('NUOVI CONTATTI', 52, H - 112);
+    x.fillStyle = '#ffffff'; x.font = `700 30px ${FONT}`; x.fillText('NUOVI CONTATTI', 52, H - 112);
     x.font = `700 48px ${FONT}`; x.fillText(String(n), 52, H - 70);
     x.font = `600 24px ${FONT}`; x.textAlign = 'right'; x.fillText('ESEMPIO', W - 50, H - 92); x.textAlign = 'left';
   };
@@ -191,7 +191,7 @@ S.palestra = () => {
     x.fillStyle = 'rgba(255,255,255,.12)'; [160, 222, 284].forEach(y => { x.beginPath(); x.roundRect(34, y, W - 68, 42, 10); x.fill(); });
     x.fillStyle = '#9a9a98'; x.font = `500 24px ${FONT}`; ['Nome', 'Telefono', 'Obiettivo'].forEach((l, i) => x.fillText(l, 52, 181 + i * 62));
     x.fillStyle = ACCS; x.beginPath(); x.roundRect(34, H - 78, 250, 50, 25); x.fill();
-    x.fillStyle = '#0b0b0c'; x.font = `700 24px ${FONT}`; x.fillText('INVIA MODULO', 62, H - 53);
+    x.fillStyle = '#ffffff'; x.font = `700 24px ${FONT}`; x.fillText('INVIA MODULO', 62, H - 53);
   };
   const ads = [['FACEBOOK', -4.9, 2.1, -1.4], ['INSTAGRAM', -4.6, .6, .9]].map(([t, x, y, z]) => {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.17), new THREE.MeshBasicMaterial({ map: texCanvas(512, 400, adDraw(t)), transparent: true, side: THREE.DoubleSide }));
@@ -209,7 +209,7 @@ S.palestra = () => {
   // badge prova fissata sopra la pedana
   const badgeDraw = (n) => (x, W, H) => {
     x.fillStyle = 'rgba(16,16,18,.95)'; x.beginPath(); x.roundRect(4, 4, W - 8, H - 8, 22); x.fill(); x.strokeStyle = WA_S; x.lineWidth = 4; x.stroke();
-    x.fillStyle = WA_S; x.beginPath(); x.arc(64, H / 2, 30, 0, 7); x.fill(); x.strokeStyle = '#0b0b0c'; x.lineWidth = 8; x.lineCap = 'round'; x.beginPath(); x.moveTo(50, H / 2); x.lineTo(60, H / 2 + 11); x.lineTo(80, H / 2 - 10); x.stroke();
+    x.fillStyle = WA_S; x.beginPath(); x.arc(64, H / 2, 30, 0, 7); x.fill(); x.strokeStyle = '#ffffff'; x.lineWidth = 8; x.lineCap = 'round'; x.beginPath(); x.moveTo(50, H / 2); x.lineTo(60, H / 2 + 11); x.lineTo(80, H / 2 - 10); x.stroke();
     x.fillStyle = '#f4f4f2'; x.font = `700 38px ${FONT}`; x.textBaseline = 'middle'; x.fillText('PROVA FISSATA', 116, H / 2 - 18);
     x.fillStyle = '#9a9a98'; x.font = `600 26px ${FONT}`; x.fillText(`staff avvisato · ${n} oggi`, 116, H / 2 + 22);
   };
@@ -306,6 +306,74 @@ S.flusso = () => {
     },
     hover(o) { hov = o ? o.userData.i : null; return o ? o.userData.tip : null; },
     click() { t0 = (performance.now() - tStart) / 1000 - current.t0; },
+  };
+};
+
+
+// ---------- scena 3: il ciclo settimanale di lavoro ----------
+const METODO = [
+  { k: 'call', t: 'CALL', s: '45 min · ogni settimana', d: 'Call settimanale di 45 minuti: decidete voi le priorità, noi prendiamo appunti.' },
+  { k: 'mail', t: 'RIEPILOGO', s: 'entro la giornata', d: 'Entro la giornata arriva la mail di riepilogo: cosa faremo, tempi e ore. Tutto scritto.' },
+  { k: 'fare', t: 'REALIZZIAMO', s: 'il team al lavoro', d: 'Il team realizza quello che avete deciso, nell\'ordine che avete deciso.' },
+  { k: 'mostra', t: 'VI MOSTRIAMO', s: 'risultato e modifiche', d: 'Vi mostriamo il risultato e come si modifica, così restate autonomi.' },
+  { k: 'ok', t: 'APPROVATE', s: 'o correggete', d: 'Approvate o correggete: si passa al passo dopo, e la settimana dopo si riparte dalla call.' },
+];
+function iconaM(x, k, cx, cy, s, col) {
+  x.save(); x.translate(cx, cy); x.scale(s, s); x.strokeStyle = col; x.fillStyle = col; x.lineWidth = 6; x.lineJoin = 'round'; x.lineCap = 'round';
+  if (k === 'call') { x.beginPath(); x.arc(-14, -14, 13, 0, 7); x.fill(); x.beginPath(); x.arc(-14, 28, 24, Math.PI, 0); x.fill(); x.beginPath(); x.roundRect(10, -36, 34, 26, 7); x.stroke(); }
+  if (k === 'mail') { x.strokeRect(-36, -24, 72, 50); x.beginPath(); x.moveTo(-36, -24); x.lineTo(0, 6); x.lineTo(36, -24); x.stroke(); }
+  if (k === 'fare') { x.beginPath(); x.moveTo(-20, -30); x.lineTo(-40, 0); x.lineTo(-20, 30); x.stroke(); x.beginPath(); x.moveTo(20, -30); x.lineTo(40, 0); x.lineTo(20, 30); x.stroke(); x.beginPath(); x.moveTo(8, -36); x.lineTo(-8, 36); x.stroke(); }
+  if (k === 'mostra') { x.strokeRect(-40, -30, 80, 50); x.fillRect(-14, 26, 28, 6); x.beginPath(); x.moveTo(-8, -16); x.lineTo(14, -5); x.lineTo(-8, 6); x.closePath(); x.fill(); }
+  if (k === 'ok') { x.beginPath(); x.arc(0, 0, 36, 0, 7); x.stroke(); x.beginPath(); x.moveTo(-16, 0); x.lineTo(-4, 13); x.lineTo(18, -12); x.stroke(); }
+  x.restore();
+}
+function metodoDraw(p, i, on) {
+  return (x, W, H) => {
+    x.clearRect(0, 0, W, H);
+    x.fillStyle = on ? 'rgba(30,20,22,.98)' : 'rgba(20,20,22,.92)'; x.beginPath(); x.roundRect(6, 6, W - 12, H - 12, 26); x.fill();
+    x.lineWidth = on ? 5 : 3; x.strokeStyle = on ? ACCS : 'rgba(255,255,255,.22)'; x.stroke();
+    x.fillStyle = on ? ACCS : '#8e8e8b'; x.font = `700 30px ${FONT}`; x.textBaseline = 'middle'; x.fillText(String(i + 1).padStart(2, '0'), 40, 52);
+    iconaM(x, p.k, W / 2, 118, 1.15, on ? '#ffffff' : '#d8d8d6');
+    x.textAlign = 'center';
+    x.fillStyle = '#f4f4f2'; x.font = `700 44px ${FONT}`; x.fillText(p.t, W / 2, 228);
+    x.fillStyle = on ? '#ff6b7c' : '#9a9a98'; x.font = `600 26px ${FONT}`; x.fillText(p.s.toUpperCase(), W / 2, 278);
+  };
+}
+S.ciclo = () => {
+  const g = new THREE.Group(), pick = [], RX = 2.95, RY = 1.95;
+  const ang = i => Math.PI / 2 - i * Math.PI * 2 / METODO.length;
+  const pts = METODO.map((_, i) => new THREE.Vector3(Math.cos(ang(i)) * RX, Math.sin(ang(i)) * RY, 0));
+  const tiles = METODO.map((p, i) => {
+    const tex = texCanvas(420, 330, metodoDraw(p, i, false));
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 1.34), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }));
+    m.position.copy(pts[i]).add(new THREE.Vector3(0, 0, .05)); m.userData = { tip: `<b>${String(i + 1).padStart(2, '0')} · ${p.t}</b>${p.d}`, i, tex, on: false };
+    g.add(m); pick.push(m); return m;
+  });
+  const curve = new THREE.EllipseCurve(0, 0, RX, RY, 0, Math.PI * 2, true, -Math.PI / 2 * 0);
+  const ring = curve.getPoints(200).map(v => new THREE.Vector3(v.x, v.y, -.05));
+  const rg = new THREE.BufferGeometry().setFromPoints(ring); g.add(new THREE.Line(rg, new THREE.LineBasicMaterial({ color: WHITE, transparent: true, opacity: .22 })));
+  const arcs = new THREE.Group(); g.add(arcs);
+  [[0, .7], [2.2, .45], [4.1, .3]].forEach(([a0, a]) => { const p = []; for (let k = 0; k <= 30; k++) { const t = a0 + a * k / 30; p.push(new THREE.Vector3(Math.cos(t) * (RX + .35), Math.sin(t) * (RY + .35), -.1)); } arcs.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(p), new THREE.LineBasicMaterial({ color: ACC, transparent: true, opacity: .8 }))); });
+  const mid = label('OGNI SETTIMANA', { w: 2.8, h: .4, size: 60, sub: null }); mid.position.set(0, .2, 0); g.add(mid);
+  const mid2 = label('VOI DECIDETE · NOI REALIZZIAMO', { w: 3.4, h: .3, size: 44, color: '#ff6b7c' }); mid2.position.set(0, -.25, 0); g.add(mid2);
+  const N = 12, beads = new THREE.InstancedMesh(new THREE.SphereGeometry(.05, 10, 8), new THREE.MeshBasicMaterial({ color: ACC }), N); beads.frustumCulled = false; g.add(beads);
+  const halos = []; for (let i = 0; i < N; i++) { const h = glow(ACC, .4); g.add(h); halos.push(h); }
+  const head = glow(ACC, 1.1); g.add(head);
+  let hov = null;
+  const redraw = (m, on) => { if (m.userData.on === on) return; m.userData.on = on; const c = m.userData.tex.userData.c; metodoDraw(METODO[m.userData.i], m.userData.i, on)(c.getContext('2d'), c.width, c.height); m.userData.tex.needsUpdate = true; };
+  return {
+    group: g, pick, cam: [0, .3, 11.5], look: [0, 0, 0],
+    update(t) {
+      const per = 9, k = (t % per) / per; // un giro completo in 9 secondi, in senso orario dalla call
+      const a = Math.PI / 2 - k * Math.PI * 2;
+      head.position.set(Math.cos(a) * RX, Math.sin(a) * RY, .02);
+      const act = hov != null ? hov : Math.floor(((k * METODO.length) + .5) % METODO.length);
+      tiles.forEach((m, i) => { const on = i === act; redraw(m, on); const sc = m.scale.x + ((on ? 1.1 : 1) - m.scale.x) * .1; m.scale.setScalar(sc); });
+      for (let i = 0; i < N; i++) { const b = a + (i + 1) * .09; dummy.position.set(Math.cos(b) * RX, Math.sin(b) * RY, 0); dummy.scale.setScalar(1 - i / N); dummy.updateMatrix(); beads.setMatrixAt(i, dummy.matrix); halos[i].position.copy(dummy.position); halos[i].material.opacity = .6 * (1 - i / N); }
+      beads.instanceMatrix.needsUpdate = true;
+      arcs.rotation.z = -t * .15;
+    },
+    hover(o) { hov = o ? o.userData.i : null; return o ? o.userData.tip : null; },
   };
 };
 

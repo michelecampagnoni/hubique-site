@@ -2,11 +2,11 @@
 @font-face{font-family:"Chakra Petch";font-weight:600;src:url("../font/ChakraPetch-SemiBold.ttf")}
 @font-face{font-family:"Chakra Petch";font-weight:700;src:url("../font/ChakraPetch-Bold.ttf")}
 :root{
- /* ===== COLORI DEL CLIENTE · SEGNAPOSTO =====
-    Logo e colori ufficiali di Hard Joy Fitness non trovati con certezza: nero, bianco e un accento energico.
+ /* ===== COLORI DEL CLIENTE =====
+    Colori di Hard Joy Fitness: rosso #D70F28, nero, bianco (logo in media/). --acct è il rosso schiarito per i testi su nero.
     Per cambiarli basta modificare --acc (accento) e --acc2; la scena 3D li legge da qui. */
- --acc:#ff5a1f;--acc2:#ffffff;
- --ind:var(--acc);--ind2:#ff8a5c;--ind3:rgba(255,255,255,.05);--red:var(--acc);--ink:#f4f4f2;--txt:#c6c6c3;--mut:#8e8e8b;
+ --acc:#D70F28;--acc2:#ffffff;--acct:#ff3d52;
+ --ind:var(--acct);--ind2:#ff7080;--ind3:rgba(255,255,255,.05);--red:var(--acct);--ink:#f4f4f2;--txt:#c6c6c3;--mut:#8e8e8b;
  --pearl:#0c0c0d;--line:rgba(255,255,255,.14);--card:rgba(22,22,24,.80);
  --f:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Segoe UI",Arial,sans-serif;--h:"Chakra Petch",var(--f)}
 *{box-sizing:border-box}
@@ -267,27 +267,27 @@ h2{font-size:clamp(26px,2.65vw,48px);line-height:1.08}
 @media (max-width:900px),(max-aspect-ratio:1/1){#s-offerta .ofg{grid-template-columns:1fr}.cond{margin-top:16px}.cond .acc{margin:0}}
 
 /* ---------- TEMA SCURO · HARD JOY FITNESS ---------- */
-::selection{background:var(--acc);color:#0c0c0d}
+::selection{background:var(--acc);color:#fff}
 #bg{background:radial-gradient(120% 90% at 70% 40%,#1b1b1e 0%,#111113 50%,#09090a 100%)}
 #grid{opacity:.5}
 #top .logo b{color:#fff}
 .arrows button{background:rgba(20,20,22,.7);color:var(--ink)}
-.arrows button:hover{color:#0c0c0d}
+.arrows button:hover{color:#fff}
 #tip{background:#141416;color:var(--ink);box-shadow:0 12px 34px rgba(0,0,0,.5)}
 .prob,.tile{box-shadow:0 14px 40px rgba(0,0,0,.35)}
 .prob:hover,.tile:hover{box-shadow:0 22px 50px rgba(0,0,0,.5)}
 .scr .fr{background:#1a1a1c;border-color:rgba(255,255,255,.18);box-shadow:0 30px 70px rgba(0,0,0,.55),0 4px 14px rgba(0,0,0,.3)}
 .scr .fr:before{border-color:#fff}
 .scr{-webkit-box-reflect:below 10px linear-gradient(transparent 80%,rgba(255,255,255,.08))}
-.spot{box-shadow:0 0 0 0 rgba(255,90,31,.5)}
-.spot:after{color:#0c0c0d}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,90,31,.45)}70%{box-shadow:0 0 0 16px rgba(255,90,31,0)}100%{box-shadow:0 0 0 0 rgba(255,90,31,0)}}
+.spot{box-shadow:0 0 0 0 rgba(215,15,40,.5)}
+.spot:after{color:#fff}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(215,15,40,.45)}70%{box-shadow:0 0 0 16px rgba(215,15,40,0)}100%{box-shadow:0 0 0 0 rgba(215,15,40,0)}}
 #lb{background:rgba(8,8,9,.88)}
 #lb img{box-shadow:0 40px 90px rgba(0,0,0,.6)}
 #lb .x{background:#141416;color:var(--ink)}
-.acc{color:#0c0c0d!important}
+.acc{color:#fff!important}
 .acc:hover{background:#fff}
-.contact .mk{color:#0c0c0d}
+.contact .mk{color:#fff}
 .step{background:var(--card)}
 /* marchio del cliente (segnaposto finché non c'è il logo vero) */
 .marchio{display:inline-flex;align-items:baseline;gap:10px;align-self:flex-start;margin-bottom:22px;padding:10px 16px;border:2px solid var(--ink);font:700 clamp(18px,1.6vw,26px)/1 var(--h);letter-spacing:.12em;color:var(--ink)}
@@ -311,7 +311,7 @@ h2{font-size:clamp(26px,2.65vw,48px);line-height:1.08}
 .ofc.tot ul{color:var(--txt)}.ofc.tot ul b{color:#fff}
 .accb{margin-top:clamp(10px,1.6vh,16px);padding:10px 12px;border:1px dashed var(--line);font-size:clamp(12.5px,.95vw,14.5px);line-height:1.4;color:var(--txt)}
 .accb b{color:#fff}
-.ofc.tot .acc{margin-top:clamp(10px,1.6vh,16px);white-space:normal;color:#0c0c0d!important}
+.ofc.tot .acc{margin-top:clamp(10px,1.6vh,16px);white-space:normal;color:#fff!important}
 .ofc.tot .acc:hover{background:#fff;color:#0c0c0d!important}
 @media (max-width:900px),(max-aspect-ratio:1/1){
   #top{background:linear-gradient(#0c0c0d 70%,rgba(12,12,13,0))}
@@ -320,14 +320,14 @@ h2{font-size:clamp(26px,2.65vw,48px);line-height:1.08}
   .voce{grid-template-columns:1fr auto}.voce i{grid-column:1/-1}
 }
 /* ---------- offerta 2027: agente + due formule, banner dell'acconto ---------- */
-.banner{display:flex;align-items:center;gap:14px;padding:clamp(10px,1.6vh,16px) clamp(14px,1.4vw,22px);background:var(--acc);color:#0c0c0d;font:700 clamp(14px,1.15vw,19px)/1.3 var(--h);letter-spacing:.01em;max-width:1240px;box-shadow:0 14px 40px rgba(255,90,31,.25)}
+.banner{display:flex;align-items:center;gap:14px;padding:clamp(10px,1.6vh,16px) clamp(14px,1.4vw,22px);background:var(--acc);color:#fff;font:700 clamp(14px,1.15vw,19px)/1.3 var(--h);letter-spacing:.01em;max-width:1240px;box-shadow:0 14px 40px rgba(215,15,40,.25)}
 .banner i{font-style:normal;font-size:1.2em}
 #s-offerta .ofg.tre{grid-template-columns:.9fr 1.15fr 1fr;max-width:1240px}
 .ofc .nm{font:700 clamp(15px,1.2vw,20px)/1.25 var(--h);color:var(--ink);margin-top:6px}
 .ofc.ag .pr{margin-bottom:6px}
 .ofc .riga b{color:var(--acc)}
 .ofc ul li{position:relative;padding-left:16px}.ofc ul li:before{content:"";position:absolute;left:0;top:.6em;width:8px;height:2px;background:var(--acc)}
-.ofc.ess ul li:first-child{padding-left:0}.ofc.ess ul li:first-child:before{display:none}
+
 .totf{margin-top:auto;padding-top:clamp(8px,1.3vh,14px);border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:clamp(12.5px,.92vw,14.5px);color:var(--txt);align-items:baseline}
 .totf b{font:700 clamp(17px,1.5vw,25px) var(--h);color:#fff;white-space:nowrap}
 .totf span{grid-column:1/-1;font-size:clamp(11.5px,.85vw,13px);color:var(--mut)}
@@ -338,7 +338,7 @@ h2{font-size:clamp(26px,2.65vw,48px);line-height:1.08}
   #s-offerta .ofg.tre{grid-template-columns:1fr}
   .banner{margin-top:10px}
 }
-.banner .pct{font:700 clamp(26px,2.4vw,42px)/1 var(--h);padding-right:14px;border-right:2px solid rgba(12,12,13,.35);white-space:nowrap}
+.banner .pct{font:700 clamp(26px,2.4vw,42px)/1 var(--h);padding-right:14px;border-right:2px solid rgba(255,255,255,.45);white-space:nowrap}
 .banner span{font-size:clamp(14px,1.25vw,21px)}
 .ofc s,.totf s{color:var(--mut);font-weight:600;text-decoration-thickness:2px;text-decoration-color:var(--acc);font-size:.62em;margin-right:4px}
 .totf s{font-size:.72em}
@@ -346,3 +346,30 @@ h2{font-size:clamp(26px,2.65vw,48px);line-height:1.08}
 .ofc.ag .totf{color:var(--ink);font-weight:600}
 #s-fase2 .tiles.sette{width:min(50vw,760px)}
 @media (max-width:900px),(max-aspect-ratio:1/1){#s-fase2 .tiles.sette{width:auto}}
+
+/* rosso pieno del marchio per i fondi, rosso schiarito per i testi */
+.acc,.contact .mk,.spot,#bar{background:var(--acc)}
+#bar{background:linear-gradient(90deg,var(--acc),var(--acct))}
+.acc:hover,.ofc.tot .acc:hover{background:#fff;color:#0c0c0d!important}
+.arrows button:hover{background:var(--acc);border-color:var(--acc)}
+/* ---------- giro del 18/12/2026: team digitale e metodo ---------- */
+.marchio-img{max-height:64px;max-width:240px;border-radius:2px}
+.ore{display:flex;align-items:center;gap:16px;margin-top:22px}
+.ore b{font:700 clamp(56px,6vw,104px)/.9 var(--h);color:var(--acct)}
+.ore span{font:600 12px/1.5 var(--h);letter-spacing:.22em;color:var(--ink)}
+.guasti{grid-column:1/-1;padding:14px 18px;background:var(--acc);color:#fff;font-size:clamp(14px,1.1vw,18px);box-shadow:0 14px 40px rgba(215,15,40,.25)}
+.guasti b{font-family:var(--h)}
+.tiles .tile{min-height:0}
+.tiles.cinque{grid-template-columns:repeat(6,1fr)}
+.tiles.cinque .tile{grid-column:span 2}
+.tiles.cinque .tile:nth-child(4){grid-column:2/span 2}
+.tiles.quattro{grid-template-columns:1fr 1fr;width:min(46vw,700px)}
+.tiles.quattro .n{font-size:clamp(26px,2.2vw,38px);color:var(--acct)}
+.terzi{display:inline-block;margin-top:4px;font-size:clamp(11.5px,.85vw,13px);color:var(--mut)}
+.ofc.tot h3,.ofc.tot .totf span{color:var(--acct)}
+.ofc.tot{border-color:var(--acc)}
+.ofc.tot .totf b{color:#fff}
+@media (max-width:900px),(max-aspect-ratio:1/1){
+  .tiles.cinque,.tiles.quattro{grid-template-columns:1fr 1fr;width:auto}
+  .tiles.cinque .tile,.tiles.cinque .tile:nth-child(4){grid-column:span 1}
+}
