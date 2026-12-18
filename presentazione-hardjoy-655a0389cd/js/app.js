@@ -56,7 +56,7 @@ const SLIDES = [
   { id: 'team', nome: 'Team digitale', scena: 'ambient', html: `
     <div class="in">
       <div class="kick r" style="--i:0">IL VOSTRO TEAM DIGITALE</div>
-      <h2 class="r" style="--i:1">Un team a vostra disposizione, <em>per 6 mesi</em></h2>
+      <h2 class="r" style="--i:1">Un team a vostra disposizione, <em>per 12 mesi</em></h2>
       <div class="ore r" style="--i:2"><b>96</b><span>ORE A DISPOSIZIONE<br>IN 6 MESI</span></div>
       <p class="lead r" style="--i:3">Le usate per quello che serve alla palestra in quel momento: decidete voi come.</p>
     </div>
@@ -144,14 +144,14 @@ const SLIDES = [
           <div class="riga">Saldo<b>${eur(AG.saldo)} + IVA</b><span>${AG.quandoSaldo}</span></div>
           <div class="totf">Parte subito<span>Contatti delle campagne Meta seguiti su WhatsApp fino alla prova, con la dashboard.</span></div>
         </div>
-        ${O.formule.map((f, i) => `<div class="ofc ${f.consigliata ? 'tot' : 'ess'} r" style="--i:${3 + i}"><h3>${f.nome}${f.consigliata ? ' · CONSIGLIATA' : ''}</h3>
+        ${O.formule.map((f, i) => `<div class="ofc ${f.consigliata ? 'tot' : 'ess'} r" style="--i:${3 + i}"><h3>${f.nome}${f.consigliata && O.formule.length > 1 ? ' · CONSIGLIATA' : ''}</h3>
           <div class="pr">${f.prezzoPieno ? `<s>${eur(f.prezzoPieno)}</s> ` : ''}${eur(f.prezzo)} <small>+ IVA${f.prezzoPieno ? ` · sconto ${O.sconto.percentuale}%` : ' · prezzo pieno'}</small></div>
           <ul>${f.voci.map(v => `<li>${v}</li>`).join('')}</ul>
           <div class="totf">Totale offerta con l'agente<b>${f.prezzoPieno ? `<s>${eur(totPieno(f))}</s> ` : ''}${eur(tot(f))} + IVA</b>${f.prezzoPieno ? `<span>sconto ${O.sconto.percentuale}% su tutta l'offerta firmando entro ${O.sconto.entro}</span>` : '<span>prezzo pieno</span>'}</div>
         </div>`).join('')}
       </div>
       <div class="cond r" style="--i:5">
-        <p><b>Dal secondo anno</b>: servizio ${eur(O.dopo.servizio)} + IVA/anno · ore in più ${eur(O.dopo.oreExtra)} + IVA ogni ${O.dopo.pacchettoOre} ore.<br><span class="terzi">${O.terzi}</span></p>
+        <p><b>Dal secondo anno</b>: servizio di manutenzione e hosting applicativo ${eur(O.dopo.servizio)} + IVA/anno · ore in più ${eur(O.dopo.oreExtra)} + IVA ogni ${O.dopo.pacchettoOre} ore.<br><span class="terzi">${O.terzi}</span></p>
         ${acc()}
       </div>
     </div>` },

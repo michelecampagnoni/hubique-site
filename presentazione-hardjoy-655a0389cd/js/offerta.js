@@ -10,13 +10,13 @@ export const OFFERTA = {
   // scelta unica tra le due formule
   formule: [
     {
-      id: 'sei', nome: 'FORMULA 6 MESI', consigliata: true, prezzo: 9056, prezzoPieno: 10400, ore: 96, mesi: 6,
-      voci: ['4 pacchetti di funzionalità su misura', 'Team digitale: 96 ore in 6 mesi', 'Assistenza sui guasti sempre compresa', 'Primo anno di server, aggiornamenti e assistenza', 'In 12 rate mensili da 754,67 € + IVA'],
+      id: 'sei', nome: 'TEAM DIGITALE 12 MESI', consigliata: true, prezzo: 9056, prezzoPieno: 10400, ore: 96, mesi: 12,
+      voci: ['4 pacchetti di funzionalità su misura', '96 ore di assistenza in 12 mesi', 'Assistenza sui guasti sempre compresa', 'Primo anno di server, aggiornamenti e assistenza', 'In 12 rate mensili'],
     },
   ],
   sconto: {
     percentuale: 12, entro: 'lunedì 22/12/2026',
-    banner: 'Sconto 12% su tutta l\'offerta: agente 800 € come da offerta, il resto in 12 rate mensili da 754,67 € + IVA',
+    banner: 'Sconto 12% su tutta l\'offerta: agente 800 € come da offerta, il resto in 12 rate mensili',
   },
   dopo: { servizio: 1200, oreExtra: 500, pacchettoOre: 10 }, // dal secondo anno; ore in più a pacchetti
   terzi: 'Restano a carico della palestra i costi di terzi: gestionale, messaggi WhatsApp a pagamento, account sviluppatore Apple e Google.',
