@@ -1,7 +1,7 @@
 // Regia della presentazione: slide, navigazione, schermi flottanti, ingrandimento.
 // Prezzi, sconto, acconto e link dell'offerta: js/offerta.js. Colori: variabili in testa a css/stile.css.
-import { mostra, centra3d } from './scene3d.js';
-import { OFFERTA } from './offerta.js';
+import { mostra, centra3d } from './scene3d.js?v=20261218b';
+import { OFFERTA } from './offerta.js?v=20261218b';
 
 // cliente: per usare il logo vero metti il file in media/ e scrivi qui il percorso (es. 'media/logo-hardjoy.png')
 const CLIENTE = { nome: 'Hard Joy Fitness', luogo: 'MILANO', logo: 'media/logo-hardjoy-largo.png' };
